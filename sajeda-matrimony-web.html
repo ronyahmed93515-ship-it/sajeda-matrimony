@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সাজেদা ম্যাট্রিমনি · Sajeda Matrimony</title>
+<meta name="claude:search" content="Sajeda Matrimony, a Bengali matrimony website with registration, profile photos, search filters, verified badges, Silver and Gold membership, and bKash payment instructions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F7F2EA;--card:#FFFDF8;--ink:#2A1B24;--muted:#6E5F66;--line:#E2D6C8;--field:#CDBFAF;--plum:#6B2D4E;--saffron:#C98A22;--green:#2F6B4F;--red:#9B2C2C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "Hind Siliguri",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.brand{font:700 22px/1 Fraunces,Georgia,serif;color:var(--plum);text-decoration:none}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:100%}
+nav a{padding:8px 12px;border-radius:6px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--plum)}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .4em}
+h1{font-size:clamp(28px,5vw,44px)}h2{font-size:28px}
+.lede{color:var(--muted);max-width:60ch;margin:0 0 24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 14px;align-items:end}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:18px 0}
+.wide{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--field);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.check{display:flex;align-items:center;gap:8px;padding-bottom:10px}.check input{width:auto}
+.btn{background:var(--plum);color:#fff;border:0;border-radius:6px;padding:11px 18px;font:600 15px "Hind Siliguri",sans-serif;cursor:pointer}
+.ghost{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}
+.btn:disabled{opacity:.5}
+.count{color:var(--muted);font-size:14px;margin:20px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:3px;justify-items:start}
+.card h3{font-size:19px;margin:0}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--line) center/cover;display:grid;place-items:center;font:700 22px Fraunces,Georgia,serif;color:var(--plum);margin-bottom:6px}
+.meta{color:var(--muted);font-size:14px;margin:0}
+.badge{font-size:12px;font-weight:600;color:var(--green);border:1px solid var(--green);border-radius:999px;padding:0 8px;margin-top:4px}
+.contact{font-weight:600;color:var(--plum);margin:8px 0 0}
+.card .btn{margin-top:8px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:6px;justify-items:start;cursor:pointer}
+.plan[aria-pressed=true]{border-color:var(--plum)}
+.price{font:700 32px Fraunces,Georgia,serif;color:var(--plum);margin:0}
+.bkash{border-left:4px solid var(--plum);padding:14px 16px;background:#fff;border-radius:6px;margin:14px 0}
+.num{font:700 22px Fraunces,Georgia,serif;letter-spacing:.04em;color:var(--plum)}
+.flash{min-height:1.5em;margin:10px 0;font-weight:500}
+.ok{color:var(--green)}.bad{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.photo{width:120px;height:120px;border-radius:8px;object-fit:cover;background:var(--line)}
+[hidden]{display:none!important}
+@media(max-width:640px){.form{grid-template-columns:1fr}nav a{padding:10px 12px;font-size:15px}main{padding:20px 14px 48px}h1{font-size:26px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:12px}.card h3{font-size:16px}.avatar{width:52px;height:52px}.filters{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}}
+@media(max-width:380px){.grid,.filters{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#search">সাজেদা ম্যাট্রিমনি</a>
+  <nav aria-label="প্রধান মেনু">
+    <a href="#search" data-v="search">খুঁজুন</a>
+    <a href="#profile" data-v="profile">আমার প্রোফাইল</a>
+    <a href="#membership" data-v="membership">মেম্বারশিপ</a>
+    <a href="#admin" data-v="admin">অ্যাডমিন</a>
+    <a href="#login" data-v="login" id="authLink">লগইন</a>
+  </nav>
+</header>
+<main id="app"></main>
+
+<script>
+const $ = s => document.querySelector(s);
+const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BKASH = '01577093515';              // bKash number that receives membership payments
+const ADMIN_PHONE = '01613662589';
+const ADMIN_HASH = '094f93a1dd94eb65dbece775109c54f3ca28e57ddf7e4c8d162c16aa02719cd4'; // SHA-256 of 'sajeda-admin:' + password
+const PLANS = {
+  silver: {name:'Silver', price:999,  days:30, views:20},
+  gold:   {name:'Gold',   price:2499, days:90, views:Infinity}
+};
+const RELIG = ['Islam','Hindu','Christian','Buddhist','Other'];
+const EDU = ['SSC','HSC','Diploma',"Bachelor's","Master's",'PhD'];
+const MAR = ['Never married','Divorced','Widowed'];
+const CITIES = ['Dhaka','Chattogram','Sylhet','Khulna','Rajshahi','Barishal','Rangpur','Mymensingh','Gazipur','Narayanganj','Cumilla','Bogura'];
+const OPT = (a, sel='') => a.map(x => `<option ${x===sel?'selected':''}>${E(x)}</option>`).join('');
+
+/* ---------- data ---------- */
+let DB; try { DB = JSON.parse(localStorage.getItem('sajeda-db')||'null'); } catch {}
+DB = DB || {users:[], payments:[], session:null, verifiedIds:[]};
+const save = () => { try { localStorage.setItem('sajeda-db', JSON.stringify(DB)); return true; } catch { return false; } };
+let adminOK = false;
+
+function avatar(i, g) {
+  const bg = ['#E9D5C4','#D9C7E0','#CFE0D5','#F2DDB5','#D5E1EC'][i % 5];
+  const fg = g === 'Female' ? '#6B2D4E' : '#2F4F6B';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/><circle cx="50" cy="40" r="18" fill="${fg}"/><path d="M18 100 C18 70 82 70 82 100 Z" fill="${fg}"/></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function seedProfiles() {
+  let s = 20260101;
+  const R = () => (s = (Math.imul(s,1664525)+1013904223)>>>0) / 4294967296;
+  const P = a => a[Math.floor(R()*a.length)];
+  const N = {
+    Islam:{M:['Rafiq','Imran','Sumon','Tanvir','Arif','Shakil','Mahmud','Rakib'],F:['Nusrat','Tasnim','Farhana','Sadia','Ayesha','Sumaiya','Rumana','Nadia'],S:['Hossain','Rahman','Islam','Chowdhury','Ahmed','Khan','Uddin','Alam']},
+    Hindu:{M:['Sanjay','Ratan','Bijoy','Subrata','Partha','Jewel'],F:['Priya','Rupa','Moumita','Mitu','Sneha','Puja'],S:['Das','Roy','Biswas','Ghosh','Sen']},
+    Christian:{M:['Ruben','Jerry','Samuel','Robin'],F:['Rebeka','Maria','Sumi','Lipi'],S:['Gomes','Rozario','Costa']},
+    Buddhist:{M:['Anando','Bipul','Shanti','Sujan'],F:['Sumana','Chaiya','Pushpita'],S:['Barua','Chakma','Marma']}
+  };
+  const BIO = ['Family-oriented and honest. Looking for someone kind and grounded.','Work hard, respect my parents\' advice, and enjoy quiet weekends.','Open to discussing expectations with both families from the start.'];
+  const RELS = ['Islam','Islam','Islam','Islam','Islam','Islam','Islam','Islam','Hindu','Christian','Buddhist'];
+  const out = [];
+  for (let i = 0; i < 100; i++) {
+    const gender = i % 2 ? 'Female' : 'Male';   // 50 male, 50 female
+    const religion = P(RELS), g = gender==='Male'?'M':'F', pool = N[religion];
+    const age = gender==='Male' ? 22+Math.floor(R()*15) : 19+Math.floor(R()*14);
+    const city = P(CITIES), education = P(EDU);
+    out.push({
+      id:'seed-'+(i+1), name:`${P(pool[g])} ${P(pool.S)}`, gender, religion, city, education,
+      dob:`${2026-age}-${String(1+Math.floor(R()*12)).padStart(2,'0')}-${String(1+Math.floor(R()*28)).padStart(2,'0')}`,
+      occupation:P(['Bank officer','Software engineer','Schoolteacher','Doctor','Pharmacist','Business owner','Government officer','Civil engineer','Accountant','Lecturer','Nurse','Architect']),
+      height: gender==='Male' ? 165+Math.floor(R()*18) : 150+Math.floor(R()*21),
+      maritalStatus: R()<0.88 ? 'Never married' : P(['Divorced','Widowed']),
+      bio: P(BIO), photo: avatar(i, gender), phone:null, verified: R()<0.4, seed:true
+    });
+  }
+  return out;
+}
+const SEED = seedProfiles();
+
+const me = () => DB.users.find(u => u.id === DB.session) || null;
+const allProfiles = () => [...SEED, ...DB.users.map(u => u.profile)]
+  .map(p => ({...p, verified: p.verified || DB.verifiedIds.includes(p.id)}));
+const ageOf = dob => { const d=new Date(dob), t=new Date(); let a=t.getFullYear()-d.getFullYear(); if(t<new Date(t.getFullYear(),d.getMonth(),d.getDate())) a--; return a; };
+const isActive = u => !!(u && u.membership && new Date(u.membership.exp) > new Date());
+const normPhone = p => { const d=String(p||'').replace(/[\s-]/g,'').replace(/^\+?880/,'0'); return /^01[3-9]\d{8}$/.test(d)?d:null; };
+const contactOf = p => p.phone || 'সাজেদা টিম-এর মাধ্যমে যোগাযোগ করুন';
+
+/* ---------- views ---------- */
+const VIEWS = {
+  search: () => `
+    <h1>আপনার জীবনসঙ্গী খুঁজুন</h1>
+    <p class="lede">আপনার পরিবারের পছন্দ অনুযায়ী ফিল্টার করুন। যোগাযোগের নম্বর দেখতে মেম্বারশিপ প্রয়োজন।</p>
+    <form id="sf" class="panel filters" onsubmit="runSearch(event)">
+      <label>লিঙ্গ<select name="gender"><option value="">সব</option><option>Female</option><option>Male</option></select></label>
+      <label>বয়স (থেকে)<input type="number" name="ageMin" value="21" min="18"></label>
+      <label>বয়স (পর্যন্ত)<input type="number" name="ageMax" value="35" min="18"></label>
+      <label>ধর্ম<select name="religion"><option value="">সব</option>${OPT(RELIG)}</select></label>
+      <label>শহর<input name="city" placeholder="যেমন: Dhaka"></label>
+      <label>শিক্ষা<select name="edu"><option value="">সব</option>${OPT(EDU)}</select></label>
+      <label class="check"><input type="checkbox" name="verified"> শুধু ভেরিফাইড</label>
+      <button class="btn">খুঁজুন</button>
+    </form>
+    <p id="count" class="count"></p>
+    <div id="results" class="grid"></div>`,
+
+  login: () => `
+    <h2>লগইন</h2>
+    <form class="panel form" style="max-width:460px" onsubmit="login(event)">
+      <label class="wide">মোবাইল নম্বর<input name="phone" placeholder="01XXXXXXXXX" required></label>
+      <label class="wide">পাসওয়ার্ড<input name="password" type="password" required></label>
+      <button class="btn wide">লগইন করুন</button>
+      <p class="wide">নতুন? <a href="#register" style="color:var(--plum)">প্রোফাইল তৈরি করুন</a></p>
+      <p id="flash" class="flash wide"></p>
+    </form>`,
+
+  register: () => `
+    <h2>প্রোফাইল তৈরি করুন</h2>
+    <form class="panel form" onsubmit="saveProfile(event)">
+      ${profileFields({})}
+      <label class="wide">মোবাইল নম্বর<input name="phone" placeholder="01XXXXXXXXX" required></label>
+      <label class="wide">পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)<input name="password" type="password" minlength="8" required></label>
+      <button class="btn wide">প্রোফাইল তৈরি করুন</button>
+      <p id="flash" class="flash wide"></p>
+    </form>`,
+
+  profile: () => {
+    const u = me(), p = u.profile;
+    return `
+    <h2>আমার প্রোফাইল</h2>
+    <form class="panel form" onsubmit="saveProfile(event)">
+      <div class="wide" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        ${p.photo ? `<img class="photo" src="${p.photo}" alt="আপনার ছবি">` : `<div class="photo" style="display:grid;place-items:center;font:700 32px Fraunces,serif;color:var(--plum)">${E(p.name[0])}</div>`}
+        <label>ছবি আপলোড (JPG/PNG, ২ MB পর্যন্ত)<input type="file" accept="image/jpeg,image/png" onchange="uploadPhoto(this)"></label>
+      </div>
+      ${profileFields(p)}
+      <button class="btn wide">পরিবর্তন সেভ করুন</button>
+      <p id="flash" class="flash wide"></p>
+    </form>
+    <p class="meta">ভেরিফিকেশন: ${verifiedOf(p) ? '<span class="badge">ভেরিফাইড</span>' : 'অ্যাডমিন যাচাই করলে ব্যাজ দেখাবে।'}</p>`;
+  },
+
+  membership: () => {
+    const u = me(), act = isActive(u);
+    const mine = DB.payments.filter(x => x.uid === u.id).reverse();
+    return `
+    <h2>মেম্বারশিপ</h2>
+    <p class="panel">${act ? `আপনার <b>${PLANS[u.membership.plan].name}</b> প্ল্যান চালু আছে ${new Date(u.membership.exp).toLocaleDateString('bn-BD')} পর্যন্ত।` : 'এখন কোনো প্ল্যান চালু নেই। যোগাযোগের নম্বর দেখতে প্ল্যান নিন।'}</p>
+    <div class="plans">
+      ${Object.entries(PLANS).map(([k,p]) => `
+        <div class="plan" role="button" tabindex="0" aria-pressed="${sel===k}" onclick="pickPlan('${k}')" onkeydown="if(event.key==='Enter')pickPlan('${k}')">
+          <h3>${p.name}</h3><p class="price">৳${p.price.toLocaleString('en-IN')}</p>
+          <p class="meta">${p.days} দিন · ${isFinite(p.views)?p.views+'টি যোগাযোগ দেখা':'সীমাহীন যোগাযোগ দেখা'}</p>
+        </div>`).join('')}
+    </div>
+    <div class="panel">
+      <h3>bKash দিয়ে পেমেন্ট</h3>
+      <div class="bkash">
+        <p style="margin:0">bKash <b>Send Money</b> করুন এই নম্বরে:</p>
+        <p class="num" style="margin:6px 0">${BKASH}</p>
+        <p class="meta" style="margin:0">পরিমাণ: <b>৳${PLANS[sel].price.toLocaleString('en-IN')}</b> (${PLANS[sel].name}) · রেফারেন্সে আপনার মোবাইল নম্বর লিখুন।</p>
+      </div>
+      <form class="form" onsubmit="submitPayment(event)" style="margin-top:0">
+        <label>আপনার bKash নম্বর<input name="sender" placeholder="01XXXXXXXXX" required></label>
+        <label>Transaction ID (TrxID)<input name="trx" placeholder="যেমন: 8N7A6B5C4D" required></label>
+        <button class="btn wide">পেমেন্ট জমা দিন</button>
+        <p id="flash" class="flash wide"></p>
+      </form>
+      <p class="meta">পেমেন্ট যাচাই হলে (সাধারণত কয়েক মিনিট থেকে কয়েক ঘণ্টা) প্ল্যান চালু হবে।</p>
+    </div>
+    ${mine.length ? `<h3 style="margin-top:22px">আমার পেমেন্ট</h3><table><tr><th>প্ল্যান</th><th>TrxID</th><th>অবস্থা</th></tr>${mine.map(x=>`<tr><td>${PLANS[x.plan].name}</td><td>${E(x.trx)}</td><td>${x.status==='approved'?'<span class="ok">অনুমোদিত</span>':x.status==='rejected'?'<span class="bad">বাতিল</span>':'যাচাই চলছে'}</td></tr>`).join('')}</table>` : ''}`;
+  },
+
+  admin: () => !adminOK ? `
+    <h2>অ্যাডমিন</h2>
+    <form class="panel form" style="max-width:420px" onsubmit="adminLogin(event)">
+      <label class="wide">ফোন নম্বর<input name="phone" required></label><label class="wide">পাসওয়ার্ড<input name="password" type="password" required></label>
+      <button class="btn wide">প্রবেশ করুন</button>
+      <p id="flash" class="flash wide"></p>
+    </form>` : `
+    <h2>অ্যাডমিন প্যানেল</h2>
+    <h3>পেমেন্ট যাচাই</h3>
+    <div class="panel" style="overflow-x:auto"><table>
+      <tr><th>মোবাইল</th><th>প্ল্যান</th><th>TrxID</th><th>অবস্থা</th><th></th></tr>
+      ${DB.payments.slice().reverse().map(x => `<tr>
+        <td>${E(x.sender)}</td><td>${PLANS[x.plan].name} ৳${PLANS[x.plan].price}</td><td>${E(x.trx)}</td>
+        <td>${x.status}</td>
+        <td>${x.status==='pending' ? `<button class="btn" onclick="decide('${x.id}',true)">অনুমোদন</button> <button class="btn ghost" onclick="decide('${x.id}',false)">বাতিল</button>` : ''}</td>
+      </tr>`).join('') || '<tr><td colspan="5">এখনো কোনো পেমেন্ট নেই।</td></tr>'}
+    </table></div>
+    <h3 style="margin-top:24px">প্রোফাইল ভেরিফাই</h3>
+    <div class="panel" style="overflow-x:auto"><table>
+      <tr><th>নাম</th><th>শহর</th><th>ভেরিফাইড</th></tr>
+      ${allProfiles().slice(0,100).map(p => `<tr><td>${E(p.name)}</td><td>${E(p.city)}</td>
+        <td><input type="checkbox" ${p.verified?'checked':''} ${p.seed?'':'disabled'} onchange="toggleVerify('${p.id}',this.checked)" aria-label="ভেরিফাই"></td></tr>`).join('')}
+    </table></div>
+    <p class="meta">ডেমো প্রোফাইলের ভেরিফিকেশন চালু/বন্ধ করা যায়; নিবন্ধিত সদস্যরা নিজেদের প্রোফাইলে আলাদা।</p>`
+};
+let sel = 'silver';
+
+function profileFields(p) {
+  const F = [
+    ['name','পূর্ণ নাম','text'],['gender','লিঙ্গ','sel',['Female','Male']],['dob','জন্ম তারিখ','date'],
+    ['religion','ধর্ম','sel',RELIG],['city','শহর','text'],['education','শিক্ষা','sel',EDU],
+    ['occupation','পেশা','text'],['height','উচ্চতা (সেমি)','number'],['maritalStatus','বৈবাহিক অবস্থা','sel',MAR],
+    ['bio','নিজের সম্পর্কে','area']
+  ];
+  return F.map(([n,l,t,o]) => {
+    const v = p[n] ?? '';
+    const input = t==='sel' ? `<select name="${n}" required><option value="">বেছে নিন</option>${OPT(o,v)}</select>`
+      : t==='area' ? `<textarea name="bio" rows="3">${E(v)}</textarea>`
+      : `<input name="${n}" type="${t}" value="${E(v)}" ${n==='bio'?'':'required'}>`;
+    return `<label class="${n==='bio'?'wide':''}">${l}${input}</label>`;
+  }).join('');
+}
+
+/* ---------- actions ---------- */
+function flash(msg, ok) { const f = document.querySelector('#flash'); if (f) { f.textContent = msg; f.className = 'flash wide ' + (ok?'ok':'bad'); } }
+
+function validate(p) {
+  if (!p.name || p.name.trim().length < 2) return 'পূর্ণ নাম লিখুন';
+  if (!['Male','Female'].includes(p.gender)) return 'লিঙ্গ বেছে নিন';
+  if (!p.dob) return 'জন্ম তারিখ দিন';
+  const min = p.gender==='Male' ? 21 : 18;
+  if (ageOf(p.dob) < min) return `বাংলাদেশে বিয়ের সর্বনিম্ন বয়স ${p.gender==='Male'?'পুরুষের':'মহিলার'} জন্য ${min} বছর`;
+  if (!RELIG.includes(p.religion) || !EDU.includes(p.education) || !MAR.includes(p.maritalStatus)) return 'ধর্ম, শিক্ষা ও বৈবাহিক অবস্থা বেছে নিন';
+  if (!p.city || !p.city.trim()) return 'শহর লিখুন';
+  const h = Number(p.height); if (!(h>=120 && h<=220)) return 'উচ্চতা ১২০ থেকে ২২০ সেমি এর মধ্যে দিন';
+  return null;
+}
+
+function pickProfile(form) {
+  const d = Object.fromEntries(new FormData(form));
+  return {name:d.name?.trim(), gender:d.gender, dob:d.dob, religion:d.religion, city:d.city?.trim(), education:d.education,
+          occupation:d.occupation?.trim(), height:Number(d.height), maritalStatus:d.maritalStatus, bio:(d.bio||'').slice(0,500), _raw:d};
+}
+
+function register(e) {}
+
+function saveProfile(e) {
+  e.preventDefault();
+  const form = e.target, d = pickProfile(form), u = me();
+  const err = validate(d); if (err) return flash(err, false);
+  if (!u) {
+    const phone = normPhone(form.phone.value);
+    if (!phone) return flash('সঠিক মোবাইল নম্বর লিখুন (01XXXXXXXXX)', false);
+    if (form.password.value.length < 8) return flash('পাসওয়ার্ড কমপক্ষে ৮ অক্ষর হতে হবে', false);
+    if (DB.users.some(x => x.phone === phone)) return flash('এই নম্বরে আগেই প্রোফাইল আছে। লগইন করুন।', false);
+    const id = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    const profile = {...stripRaw(d), id:'p'+id, photo:null, phone, verified:false};
+    DB.users.push({id, phone, password:form.password.value, profile, membership:null, revealed:[]});
+    DB.session = id; save(); location.hash = 'profile';
+    return;
+  }
+  u.profile = {...u.profile, ...stripRaw(d)}; save(); flash('প্রোফাইল সেভ হয়েছে।', true);
+}
+const stripRaw = d => { const {_raw, ...rest} = d; return rest; };
+
+function uploadPhoto(input) {
+  const f = input.files[0]; const u = me();
+  if (!f || !u) return;
+  if (!['image/jpeg','image/png'].includes(f.type)) return flash('শুধু JPG বা PNG ছবি দিন', false);
+  if (f.size > 2*1024*1024) return flash('ছবি ২ MB এর চেয়ে ছোট হতে হবে', false);
+  const r = { result: null, onload: null, readAsDataURL() { const img = new Image(); img.onload = () => { const s = Math.min(1, 480 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); this.result = c.toDataURL('image/jpeg', 0.85); this.onload(); }; img.src = URL.createObjectURL(f); } };
+  r.onload = () => { u.profile.photo = r.result; save(); render('profile'); flash('ছবি আপলোড হয়েছে।', true); };
+  r.readAsDataURL(f);
+}
+
+function login(e) {
+  e.preventDefault();
+  const phone = normPhone(e.target.phone.value);
+  const u = DB.users.find(x => x.phone === phone && x.password === e.target.password.value);
+  if (!u) return flash('নম্বর বা পাসওয়ার্ড ভুল', false);
+  DB.session = u.id; save(); location.hash = 'search';
+}
+function logout() { DB.session = null; save(); location.hash = 'search'; }
+
+function verifiedOf(p) { return p.verified || DB.verifiedIds.includes(p.id); }
+
+function runSearch(e) {
+  if (e) e.preventDefault();
+  const f = Object.fromEntries(new FormData($('#sf')));
+  const v = $('#sf [name=verified]').checked, mine = me()?.profile;
+  const city = (f.city||'').trim().toLowerCase();
+  const list = allProfiles().filter(p => p !== mine && p.id !== mine?.id
+    && ageOf(p.dob) >= (+f.ageMin||18) && ageOf(p.dob) <= (+f.ageMax||80)
+    && (!f.gender || p.gender===f.gender) && (!f.religion || p.religion===f.religion)
+    && (!f.edu || p.education===f.edu) && (!city || p.city.toLowerCase().includes(city))
+    && (!v || verifiedOf(p)))
+    .sort((a,b) => (verifiedOf(b)-verifiedOf(a)));
+  $('#count').textContent = list.length ? `${list.length} জন প্রোফাইল মিলেছে।` : 'কোনো প্রোফাইল মেলেনি। ফিল্টার কমিয়ে আবার দেখুন।';
+  $('#results').innerHTML = list.slice(0,48).map(p => {
+    const shown = adminOK || me()?.revealed.includes(p.id);
+    return `<article class="card">
+      <div class="avatar" style="${p.photo?`background-image:url(${p.photo})`:''}">${p.photo?'':E(p.name[0])}</div>
+      <h3>${E(p.name)}</h3>
+      <p class="meta">${ageOf(p.dob)} বছর · ${E(p.city)} · ${p.height} সেমি</p>
+      <p class="meta">${E(p.education)} · ${E(p.occupation)}</p>
+      <p class="meta">${E(p.religion)} · ${E(p.maritalStatus)}</p>
+      ${verifiedOf(p) ? '<span class="badge">✓ ভেরিফাইড</span>' : ''}
+      ${shown ? `<p class="contact">${E(contactOf(p))}</p>` : `<button class="btn ghost" onclick="reveal('${p.id}')">${isActive(me())?'যোগাযোগ দেখুন':'যোগাযোগ আনলক করুন'}</button>`}
+    </article>`;
+  }).join('');
+}
+
+function reveal(id) {
+  if (adminOK) return runSearch();
+  const u = me();
+  if (!u) return location.hash = 'login';
+  if (!isActive(u)) return location.hash = 'membership';
+  if (!u.revealed.includes(id)) {
+    if (u.revealed.length >= PLANS[u.membership.plan].views) {
+      alert_('সিলভার প্ল্যানের যোগাযোগ সীমা শেষ। গোল্ড প্ল্যান নিন।'); return location.hash = 'membership';
+    }
+    u.revealed.push(id); save();
+  }
+  runSearch();
+}
+const alert_ = msg => { const f = document.querySelector('#count'); if (f) f.textContent = msg; };
+
+function pickPlan(k) { sel = k; render('membership'); }
+
+function submitPayment(e) {
+  e.preventDefault();
+  const sender = normPhone(e.target.sender.value), trx = e.target.trx.value.trim().toUpperCase();
+  if (!sender) return flash('সঠিক bKash নম্বর দিন', false);
+  if (trx.length < 6) return flash('সঠিক Transaction ID দিন', false);
+  if (DB.payments.some(x => x.trx === trx)) return flash('এই TrxID আগেই জমা হয়েছে', false);
+  DB.payments.push({id:'pay'+Date.now(), uid:me().id, plan:sel, amount:PLANS[sel].price, sender, trx, status:'pending', at:new Date().toISOString()});
+  save(); render('membership'); flash('পেমেন্ট জমা হয়েছে। যাচাইয়ের পর প্ল্যান চালু হবে।', true);
+}
+
+async function adminLogin(e) {
+  e.preventDefault();
+  const f = e.target;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('sajeda-admin:' + f.password.value));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  if (normPhone(f.phone.value) !== ADMIN_PHONE || hex !== ADMIN_HASH) return flash('ফোন বা পাসওয়ার্ড ভুল', false);
+  adminOK = true; render('admin');
+}
+function decide(id, ok) {
+  const pay = DB.payments.find(x => x.id === id);
+  if (!pay || pay.status !== 'pending') return;
+  pay.status = ok ? 'approved' : 'rejected';
+  if (ok) {
+    const u = DB.users.find(x => x.id === pay.uid);
+    const start = isActive(u) ? new Date(u.membership.exp) : new Date();
+    if (!isActive(u) || u.membership.plan !== pay.plan) u.revealed = [];
+    u.membership = {plan:pay.plan, exp:new Date(start.getTime() + PLANS[pay.plan].days*864e5).toISOString()};
+  }
+  save(); render('admin');
+}
+function toggleVerify(id, on) {
+  DB.verifiedIds = on ? [...new Set([...DB.verifiedIds, id])] : DB.verifiedIds.filter(x => x !== id);
+  save();
+}
+
+/* ---------- router ---------- */
+function render(v) {
+  const u = me();
+  if (v==='membership' && !u) { location.hash = 'login'; return; }
+  if (v==='profile' && !u) { location.hash = 'register'; return; }
+  if (v==='profile' && u) { $('#app').innerHTML = VIEWS.profile(); return; }
+  $('#app').innerHTML = VIEWS[v]();
+  if (v==='search') runSearch();
+  if (v==='membership') { const f = $('#app .plans'); }
+  document.querySelectorAll('nav a[data-v]').forEach(a => a.setAttribute('aria-current', a.dataset.v===v?'page':'false'));
+  $('#authLink').textContent = u ? 'লগআউট' : 'লগইন';
+  $('#authLink').href = u ? '#' : '#login';
+  $('#authLink').onclick = u ? (e => { e.preventDefault(); logout(); }) : null;
+  window.scrollTo(0,0);
+}
+function route() {
+  const v = (location.hash || '#search').slice(1);
+  render(['search','login','register','profile','membership','admin'].includes(v) ? v : 'search');
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
